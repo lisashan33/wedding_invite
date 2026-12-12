@@ -1612,6 +1612,19 @@
     .nav-item.nav-home.active {
       background: var(--vintage-red-dark);
     }
+
+    /* 跑馬燈 */
+    @keyframes newsScrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .news-marquee-track.is-scrolling {
+      animation: newsScrollLeft 32s linear infinite;
+    }
+    .news-marquee-wrap:hover .news-marquee-track.is-scrolling {
+      animation-play-state: paused;
+    }
+
   </style>
 </head>
 <body>
@@ -1645,9 +1658,11 @@
     <div class="prototype-toolbar">
       <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:0;">
         <span class="toolbar-badge" style="flex-shrink:0;">最新資訊</span>
-        <span id="newsTickerText" style="font-weight:500; color:var(--ink-brown);"></span>
+        <div class="news-marquee-wrap" style="flex:1; min-width:0; overflow:hidden; position:relative;">
+          <div id="newsTickerTrack" class="news-marquee-track" style="display:inline-flex; align-items:center; gap:16px; white-space:nowrap; font-weight:500; color:var(--ink-brown);"></div>
+        </div>
       </div>
-      <button id="replayEnvelopeBtn" class="btn-mini" type="button">重播開信動畫</button>
+      <button id="replayEnvelopeBtn" class="btn-mini" type="button" style="flex-shrink:0;">重播開信動畫</button>
     </div>
 
     <main class="vintage-frame">
@@ -2810,6 +2825,7 @@
     renderGallery();
 
     /* 頂部最新資訊自動輪播 */
+    /* 頂部最新資訊由右至左連續跑馬燈 */
     (function initNewsTicker() {
       const newsList = [
         '浚瑋 & 佳珊 感謝大家給予的祝福，重大日子有您們陪伴真好。',
@@ -2817,18 +2833,15 @@
         '各位親朋好友記得到「互動」頁面，可以更認識我們一點唷！',
         '新莊典華停車位有限，建議提早抵達或搭乘大眾運輸工具。'
       ];
-      const tickerEl = document.getElementById('newsTickerText');
-      if (!tickerEl || newsList.length === 0) return;
+      const trackEl = document.getElementById('newsTickerTrack');
+      if (!trackEl || newsList.length === 0) return;
 
-      // 網頁一打開，立刻自動顯示第 1 則公告
-      tickerEl.textContent = newsList[0];
-
-      if (newsList.length <= 1) return;
-      let idx = 0;
-      setInterval(() => {
-        idx = (idx + 1) % newsList.length;
-        tickerEl.textContent = newsList[idx];
-      }, 4000);
+      // 複製一份接在後面，搭配 translateX(-50%) 做出連續不中斷的捲動
+      const repeatedList = [...newsList, ...newsList];
+      trackEl.innerHTML = repeatedList
+        .map((msg) => `<span>${msg}</span>`)
+        .join('');
+      trackEl.classList.add('is-scrolling');
     })();
 
   </script>
