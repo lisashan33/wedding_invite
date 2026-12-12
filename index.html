@@ -1515,17 +1515,20 @@
 
     /* 底部五頁籤固定導覽列：1.婚禮 2.交通 3.首頁 4.Q&A 5.婚紗 */
     .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 500;
-      background: rgba(251, 247, 240, 0.97);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid rgba(198, 166, 120, 0.55);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      box-shadow: 0 -4px 16px rgba(62, 51, 46, 0.06);
-    }
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 500;
+    background: rgba(251, 247, 240, 0.97);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(198, 166, 120, 0.55);
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+    box-shadow: 0 -4px 16px rgba(62, 51, 46, 0.06);
+  }
 
     .bottom-nav-inner {
       max-width: 720px;
@@ -1782,8 +1785,8 @@
 
         <div class="section-card">
           <div class="section-heading">
-            <span class="section-heading-zh">宴客時間與場地</span>
-            <span class="section-heading-en">BANQUET TIME &amp; VENUE</span>
+            <span class="section-heading-zh">宴客時間/場地</span>
+            <span class="section-heading-en">BANQUET TIME</span>
           </div>
           <div class="info-rows">
             <div class="info-row-line">
@@ -1836,7 +1839,7 @@
               <span class="timeline-dot"></span>
               <span class="timeline-time">13:20</span>
               <div class="timeline-title">
-                <span class="timeline-main">舉杯同歡</span><span class="timeline-desc">互動時刻，敬請賓客踴躍參與我們的活動吧！</span>
+                <span class="timeline-main">舉杯同歡</span><span class="timeline-desc">互動時刻，敬請賓客踴躍參與我們的活動！</span>
               </div>
             </li>
             <li class="timeline-item">
@@ -1924,7 +1927,7 @@
               <h3>停車資訊</h3>
               <p style="margin:6px 0;">
                 <strong>新莊典華備有機械式停車場</strong><br />
-                B2車位有限，若遇車位額滿時，可至鄰近停車場
+                如遇車位額滿，可至鄰近停車場
               </p>
               <div style="margin:8px 0 0;">
                 <strong>附近的停車場：</strong>
@@ -1964,7 +1967,6 @@
         <div class="section-card">
           <div class="section-heading">
             <span class="section-heading-zh">新莊典華 3F【亞瑟廳】</span>
-            <span class="section-heading-en">ARTHUR HALL</span>
           </div>
           <div class="venue-photo-box">
             <img
@@ -2543,7 +2545,7 @@
           ` : '');
         } else if (q.type === 'gift') {
           bodyHtml = `
-            <textarea id="inputQ7Text" class="qa-input" rows="1" maxlength="300" placeholder="提示：我們相信這類型的東西，家家戶戶都有～">${escapeHtml(qaState.q8)}</textarea>
+            <textarea id="inputQ7Text" class="qa-input" rows="2" maxlength="300" placeholder="提示：我們相信這類型的東西，家家戶戶都有～">${escapeHtml(qaState.q8)}</textarea>
           `;
         } else if (q.type === 'text') {
           bodyHtml = `
