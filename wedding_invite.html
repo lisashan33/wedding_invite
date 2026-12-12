@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chun&amp;Shan Wedding｜電子囍帖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F6F0E6;
+      --vintage-red: #B8292F;
+      --vintage-red-dark: #8E1B20;
+      --antique-gold: #C6A678;
+      --gold-light: #EAD5B0;
+      --ink-brown: #3E332E;
+      --linen-beige: #DDD0BC;
+      --olive-green: #71806A;
+      --font-main: "PingFang TC", "Hiragino Sans GB", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --nav-height: 74px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      color: var(--ink-brown);
+      font-family: var(--font-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 仿舊紙張紋理背景 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(rgba(198, 166, 120, 0.24) 1px, transparent 0),
+        radial-gradient(rgba(62, 51, 46, 0.06) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 250, 240, 0.45), rgba(221, 208, 188, 0.35));
+      background-size: 24px 24px, 13px 13px, 100% 100%;
+      background-position: 0 0, 6px 6px, 0 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 16px 14px calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 36px);
+    }
+
+    /* 頂部工具列 */
+    .prototype-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 252, 246, 0.92);
+      border: 1px solid var(--antique-gold);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .toolbar-badge {
+      background: var(--vintage-red);
+      color: #FFFDF9;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+      margin-right: 4px;
+    }
+
+    .btn-mini {
+      border: 1px solid var(--antique-gold);
+      background: var(--bg-cream);
+      color: var(--ink-brown);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* 主卡片外框 */
+    .vintage-frame {
+      background: rgba(255, 253, 249, 0.88);
+      border: 1.5px solid var(--antique-gold);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(62, 51, 46, 0.08);
+      padding: 18px 14px;
+      position: relative;
+    }
+
+    .vintage-frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(184, 41, 47, 0.24);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .page-panel {
+      display: none;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .page-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 共用標題與區塊樣式（中文為主，英文為輔） */
+    .page-header {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--linen-beige);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: clamp(22px, 5vw, 28px);
+      color: var(--ink-brown);
+      font-weight: 700;
+    }
+
+    .page-subtitle-en {
+      font-size: 12px;
+      color: var(--vintage-red);
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .section-card {
+      margin-top: 16px;
+      padding: 16px 14px;
+      background: rgba(246, 240, 230, 0.72);
+      border: 1px solid var(--linen-beige);
+      border-radius: 12px;
+    }
+
+    .section-card.center {
+      text-align: center;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
+      padding-bottom: 3px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    
+
+    .section-heading-zh {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--vintage-red);
+      letter-spacing: 0.06em;
+    }
+
+    .section-heading-sh {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--vintage-red);
+      letter-spacing: 0.06em;
+    }
+
+    .section-heading-en {
+      font-size: 12px;
+      font-weight: 600;
+      color: #7a685f;
+      letter-spacing: 0.08em;
+    }
+
+    .todo-tag {
+      display: inline-block;
+      background: var(--linen-beige);
+      color: var(--ink-brown);
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .todo-tag-parent {
+      display: inline-block;
+      background: var(--linen-beige);
+      color: var(--ink-brown);
+      padding: 1.2px 12px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* ==================== 首頁日曆主視覺 ==================== */
+    .calendar-sheet {
+      background: linear-gradient(180deg, #FBF6ED 0%, #F3E9D8 100%);
+      border: 1.5px solid rgba(184, 41, 47, 0.35);
+      border-radius: 10px;
+      padding: 18px 12px 16px;
+      position: relative;
+      box-shadow: inset 0 0 28px rgba(198, 166, 120, 0.22);
+      overflow: hidden;
+    }
+
+    .calendar-top-grid {
+      display: grid;
+      grid-template-columns: 76px 1fr 78px;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    @media (min-width: 520px) {
+      .calendar-top-grid {
+        grid-template-columns: 104px 1fr 106px;
+        gap: 10px;
+      }
+    }
+
+    .cal-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 4px;
+      text-align: center;
+    }
+
+    .cal-roc-year {
+      font-size: clamp(12px, 3vw, 15px);
+      font-weight: 700;
+      color: var(--vintage-red);
+      line-height: 1.35;
+    }
+
+    .cal-lunar-pill {
+      margin: 8px 0 10px;
+      background: var(--vintage-red);
+      color: #FFFDF9;
+      font-size: clamp(12px, 3vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      padding: 3px 10px 3px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cal-lunar-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: clamp(20px, 5.2vw, 28px);
+      font-weight: 700;
+      color: var(--vintage-red);
+      letter-spacing: 0.16em;
+      line-height: 1.1;
+    }
+
+    .cal-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cal-big-number-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 0 0;
+      user-select: none;
+    }
+
+    .cal-big-digits {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(132px, 34vw, 210px);
+      font-weight: 700;
+      line-height: 0.84;
+      color: var(--vintage-red);
+      letter-spacing: -0.05em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-couple-focal {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: clamp(92px, 23vw, 136px);
+      height: clamp(96px, 24vw, 142px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+
+    .cal-couple-focal img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .couple-emblem-placeholder {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 55%, rgba(255, 253, 249, 0.96) 0%, rgba(246, 240, 230, 0.92) 72%, rgba(246, 240, 230, 0) 100%);
+      border-radius: 50% 50% 12px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .cal-weekday-bar {
+      width: 100%;
+      background: var(--vintage-red);
+      color: #FFFDF9;
+      text-align: center;
+      font-size: clamp(16px, 4.2vw, 22px);
+      font-weight: 700;
+      letter-spacing: 0.45em;
+      padding: 6px 0 6px 0.45em;
+      margin-top: 2px;
+      border-radius: 3px;
+    }
+
+    .cal-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 2px;
+    }
+
+    .cal-ad-year {
+      font-size: clamp(20px, 5vw, 27px);
+      font-weight: 800;
+      color: var(--vintage-red);
+      line-height: 1.05;
+    }
+
+    .cal-month-box {
+      width: 100%;
+      max-width: 76px;
+      border: 1.5px solid var(--vintage-red);
+      margin-top: 5px;
+      text-align: center;
+      background: rgba(255, 253, 249, 0.65);
+    }
+
+    .cal-month-num {
+      font-size: clamp(18px, 4.5vw, 23px);
+      font-weight: 800;
+      color: var(--vintage-red);
+      padding: 2px 0;
+      line-height: 1.2;
+    }
+
+    .cal-month-en {
+      background: var(--vintage-red);
+      color: #FFFDF9;
+      font-size: clamp(12px, 3vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 2px 0;
+      line-height: 1.15;
+    }
+
+    .cal-almanac-wrap {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .cal-yi-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cal-yi-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--vintage-red);
+      color: #FFFDF9;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-yi-word {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: clamp(13px, 3.2vw, 15px);
+      font-weight: 700;
+      color: var(--ink-brown);
+      letter-spacing: 0.12em;
+    }
+
+    .cal-yi-note {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: clamp(10px, 2.4vw, 11px);
+      font-weight: 500;
+      color: var(--vintage-red);
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      max-height: 128px;
+    }
+
+    .cal-bottom-frame {
+      margin-top: 16px;
+      border: 1.5px solid var(--vintage-red);
+      padding: 14px 10px 12px;
+      position: relative;
+      background: rgba(255, 253, 249, 0.5);
+      text-align: center;
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--vintage-red);
+      pointer-events: none;
+    }
+    .corner-tl { top: -4px; left: -4px; border-right: none; border-bottom: none; }
+    .corner-tr { top: -4px; right: -4px; border-left: none; border-bottom: none; }
+    .corner-bl { bottom: -4px; left: -4px; border-right: none; border-top: none; }
+    .corner-br { bottom: -4px; right: -4px; border-left: none; border-top: none; }
+
+    .cal-couple-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 3vw, 22px);
+    }
+
+    .cal-person-name {
+      font-size: clamp(20px, 5.4vw, 28px);
+      font-weight: 700;
+      color: var(--vintage-red);
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
+    }
+
+    .cal-double-happiness {
+      width: clamp(42px, 10vw, 52px);
+      height: clamp(42px, 10vw, 52px);
+      border-radius: 50%;
+      border: 2px dashed var(--vintage-red);
+      background: rgba(184, 41, 47, 0.08);
+      color: var(--vintage-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(20px, 5vw, 25px);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .cal-invite-line {
+      margin-top: 8px;
+      font-size: clamp(12px, 3.2vw, 14px);
+      font-weight: 600;
+      color: var(--vintage-red);
+      letter-spacing: 0.16em;
+    }
+
+    /* 首頁三張婚紗輪播區 */
+    .home-carousel-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--antique-gold);
+      background: #FFFDF9;
+    }
+
+    .home-carousel-track {
+      display: flex;
+      transition: transform 0.36s cubic-bezier(0.25, 0.8, 0.25, 1);
+      touch-action: pan-y;
+    }
+
+    .home-carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-cream);
+      position: relative;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .home-carousel-slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--antique-gold);
+      background: rgba(255, 253, 249, 0.9);
+      color: var(--vintage-red);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .carousel-arrow.prev { left: 8px; }
+    .carousel-arrow.next { right: 8px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: var(--linen-beige);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      width: 20px;
+      border-radius: 999px;
+      background: var(--vintage-red);
+    }
+
+    /* 首頁：倒數（僅天數）＋ 婚禮歌單 左右各半 */
+    .home-split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 540px) {
+      .home-split-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+      }
+    }
+
+    .home-split-grid .section-card {
+      margin-top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .days-only-box {
+      background: #FFFDF9;
+      border: 1.5px solid var(--antique-gold);
+      border-radius: 12px;
+      padding: 18px 12px;
+      margin: auto 0;
+    }
+
+    .days-only-num {
+      font-size: clamp(44px, 11vw, 58px);
+      font-weight: 800;
+      color: var(--vintage-red);
+      line-height: 1.05;
+    }
+
+    .days-only-unit {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink-brown);
+      margin-top: 6px;
+    }
+
+    .ended-banner {
+      background: #FFFDF9;
+      border: 1px solid var(--vintage-red);
+      color: var(--vintage-red);
+      padding: 14px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      margin: auto 0;
+    }
+
+    /* Spotify 與分享按鈕 */
+    .spotify-box {
+      border: 1.5px dashed var(--antique-gold);
+      background: #FFFDF9;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      margin: auto 0;
+    }
+
+    .spotify-embed-wrap {
+      margin-top: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .btn-outline-vintage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--vintage-red);
+      background: #FFFDF9;
+      color: var(--vintage-red);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-line-share {
+      background: var(--olive-green);
+      color: #FFFDF9;
+      border: 1px solid var(--olive-green);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-copy-link {
+      background: #FFFDF9;
+      color: var(--ink-brown);
+      border: 1.5px solid var(--antique-gold);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 18px);
+      transform: translateX(-50%) translateY(16px);
+      z-index: 800;
+      background: var(--ink-brown);
+      color: #FFFDF9;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==================== 婚禮資訊分頁樣式 ==================== */
+    .couple-banner {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FBF5EA 100%);
+      border: 1.5px solid var(--antique-gold);
+      border-radius: 14px;
+      padding: 18px 12px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+      box-shadow: inset 0 0 22px rgba(198, 166, 120, 0.16);
+    }
+
+    /* 左右兩欄對稱網格：中間留給愛心紅線連接 */
+    .couple-sym-grid {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .couple-side-card {
+      background: rgba(246, 240, 230, 0.78);
+      border: 1px solid var(--linen-beige);
+      border-radius: 12px;
+      padding: 14px 8px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .couple-role-pill {
+      display: inline-block;
+      background: rgba(184, 41, 47, 0.1);
+      color: var(--vintage-red);
+      border: 1px solid rgba(184, 41, 47, 0.25);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.14em;
+      padding-left: calc(12px + 0.14em);
+      margin-bottom: 6px;
+    }
+
+    .couple-person-title {
+      font-size: clamp(24px, 5.8vw, 27px);
+      font-weight: 700;
+      color: var(--vintage-red);
+      letter-spacing: 0.22em;
+      padding-left: 0.22em; /* 抵銷字距，確保絕對置中 */
+      line-height: 1.3;
+    }
+
+    .couple-side-divider {
+      width: 72%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--antique-gold), transparent);
+      margin: 6px 0;
+    }
+
+    .parent-box {
+      width: 100%;
+      background: #FFFDF9;
+      border: 1px solid rgba(198, 166, 120, 0.55);
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 14px;
+      text-align: center;
+    }
+    
+    .parent-box-label {
+      font-weight: 700;
+      color: var(--ink-brown);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    /* 中央愛心紅線連接軸 */
+    .heart-connector-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 18px;
+    }
+
+    .heart-connector-line {
+      width: 1.5px;
+      flex: 1;
+      max-height: 36px;
+      background: linear-gradient(180deg, transparent, rgba(184, 41, 47, 0.45), transparent);
+    }
+
+    .heart-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFDF9;
+      border: 1.5px solid var(--vintage-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0;
+      box-shadow: 0 2px 6px rgba(184, 41, 47, 0.16);
+    }
+
+    .couple-banner-footer {
+      margin-top: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--antique-gold);
+      letter-spacing: 0.12em;
+    }
+
+    .info-rows {
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .info-row-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .info-row-label {
+      font-weight: 700;
+      color: var(--ink-brown);
+      min-width: 78px;
+    }
+
+    .timeline-list {
+      position: relative;
+      margin: 12px 0 0;
+      padding: 0 0 0 22px;
+      list-style: none;
+      border-left: 2px solid var(--antique-gold);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 14px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -28px;
+      top: 5px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--vintage-red);
+      border: 2px solid var(--bg-cream);
+    }
+
+    .timeline-time {
+      display: inline-block;
+      background: rgba(184, 41, 47, 0.1);
+      color: var(--vintage-red);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 1px 10px;
+      border-radius: 999px;
+    }
+
+    .timeline-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 5px 0 0;
+    }
+
+    .timeline-main {
+      font-weight: 700;
+      color: #3B0C14;
+      margin-right: 10px;
+    }
+
+    .timeline-desc {
+      font-weight: 700;
+      color: #766B67; 
+      font-size: 14px;
+    }
+
+    /* ==================== 交通資訊分頁樣式 ==================== */
+    .map-frame-wrap {
+      border: 1px solid var(--antique-gold);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #EFE7D8;
+    }
+
+    .map-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 230px;
+      border: 0;
+    }
+
+    .transport-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .transport-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .transport-subcard {
+      background: #FFFDF9;
+      border: 1px solid var(--linen-beige);
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .transport-subcard h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--vintage-red);
+      border-bottom: 1px solid var(--linen-beige);
+      padding-bottom: 4px;
+    }
+
+    .bus-list {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .parking-links {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+    }
+
+    .parking-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-cream);
+      border: 1px solid var(--linen-beige);
+      border-radius: 8px;
+      padding: 7px 10px;
+      text-decoration: none;
+      color: var(--ink-brown);
+      font-weight: 500;
+      transition: border-color 0.2s ease;
+    }
+
+    .parking-link-item:hover {
+      border-color: var(--vintage-red);
+    }
+
+    .map-pill {
+      flex-shrink: 0;
+      background: var(--vintage-red);
+      color: #FFFDF9;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .venue-photo-box {
+      border: 1px solid var(--antique-gold);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFDF9;
+    }
+
+    .venue-photo-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 290px;
+      object-fit: cover;
+    }
+
+    /* ==================== Q&A 單題互動卡片樣式 ==================== */
+    .qa-progress-wrap {
+      margin-bottom: 12px;
+    }
+
+    .qa-progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-brown);
+      margin-bottom: 6px;
+    }
+
+    .qa-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--linen-beige);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .qa-progress-fill {
+      height: 100%;
+      width: 10%;
+      background: var(--vintage-red);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .qa-card-stage {
+      background: #FFFDF9;
+      border: 1.5px solid var(--antique-gold);
+      border-radius: 14px;
+      padding: 18px 15px;
+      box-shadow: 0 6px 18px rgba(62, 51, 46, 0.06);
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    .qa-step-badge {
+      display: inline-block;
+      background: var(--vintage-red);
+      color: #FFFDF9;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .qa-q-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-brown);
+    }
+
+    .qa-options-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .qa-option-btn {
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--linen-beige);
+      background: var(--bg-cream);
+      color: var(--ink-brown);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .qa-option-btn.selected {
+      background: rgba(184, 41, 47, 0.09);
+      border-color: var(--vintage-red);
+      color: var(--vintage-red);
+      font-weight: 700;
+    }
+
+    .qa-input {
+      width: 100%;
+      border: 1.5px solid var(--antique-gold);
+      background: var(--bg-cream);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink-brown);
+      outline: none;
+    }
+
+    .qa-input:focus {
+      border-color: var(--vintage-red);
+      background: #FFFDF9;
+    }
+
+    .qa-error-msg {
+      margin-top: 10px;
+      color: var(--vintage-red);
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .qa-bonus-note {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: rgba(184, 41, 47, 0.08);
+      border-left: 3px solid var(--vintage-red);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--vintage-red);
+    }
+
+    .qa-nav-btns {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-qa-prev {
+      flex: 1;
+      background: var(--bg-cream);
+      color: var(--ink-brown);
+      border: 1.5px solid var(--antique-gold);
+      border-radius: 999px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-qa-next {
+      flex: 1.4;
+      background: var(--vintage-red);
+      color: #FFFDF9;
+      border: 1.5px solid var(--vintage-red);
+      border-radius: 999px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .review-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .review-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--linen-beige);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .review-q {
+      font-weight: 700;
+      color: var(--vintage-red);
+      font-size: 12px;
+    }
+
+    /* ==================== 婚紗照分頁樣式 ==================== */
+    .look-block {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--antique-gold);
+    }
+
+    .look-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .look-code {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--vintage-red);
+      letter-spacing: 0.06em;
+    }
+
+    .look-sub {
+      font-size: 12px;
+      color: #6c5b52;
+    }
+
+    .magazine-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 8px;
+    }
+
+    .photo-slot {
+      background: #FFFDF9;
+      border: 1px solid var(--antique-gold);
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .photo-slot-inner {
+      border: 1px dashed var(--linen-beige);
+      background: var(--bg-cream);
+      border-radius: 7px;
+      height: 100%;
+      min-height: 115px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 12px;
+      color: #6c5b52;
+    }
+
+    .photo-slot-caption {
+      font-size: 11px;
+      color: var(--ink-brown);
+      margin-top: 4px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .look-1 .slot-1 { grid-column: span 7; }
+    .look-1 .slot-1 .photo-slot-inner { min-height: 190px; }
+    .look-1 .slot-2 { grid-column: span 5; }
+    .look-1 .slot-2 .photo-slot-inner { min-height: 190px; }
+    .look-1 .slot-3 { grid-column: span 5; }
+    .look-1 .slot-4 { grid-column: span 7; }
+
+    .look-2 .slot-1 { grid-column: span 5; }
+    .look-2 .slot-2 { grid-column: span 7; }
+    .look-2 .slot-2 .photo-slot-inner { min-height: 185px; }
+    .look-2 .slot-3 { grid-column: span 6; }
+    .look-2 .slot-4 { grid-column: span 6; }
+
+    .look-3 .slot-1 { grid-column: span 12; }
+    .look-3 .slot-1 .photo-slot-inner { min-height: 165px; }
+    .look-3 .slot-2 { grid-column: span 4; }
+    .look-3 .slot-3 { grid-column: span 4; }
+    .look-3 .slot-4 { grid-column: span 4; }
+
+    /* 燈箱 */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(34, 27, 24, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-cream);
+      border: 2px solid var(--antique-gold);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-visual {
+      height: 290px;
+      background: #FFFDF9;
+      border: 1.5px dashed var(--antique-gold);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      margin: 10px 0;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* ==================== 開場紅色復古信封＋慢速抽卡動畫 ==================== */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(38, 25, 22, 0.82);
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .envelope-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 245px;
+      perspective: 1100px;
+      cursor: pointer;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: #881A1F;
+      border: 1.5px solid var(--antique-gold);
+      border-radius: 12px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 205px;
+      background: #FFFDF9;
+      border: 1.5px solid var(--antique-gold);
+      border-radius: 10px;
+      padding: 16px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+      box-shadow: 0 -6px 18px rgba(46, 20, 20, 0.22);
+    }
+
+    .envelope-stage.is-opening .envelope-letter {
+      transform: translateY(-112px);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #B92B31 0%, #9E2025 100%);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+    }
+
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #B92B31 0%, #961D22 100%);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+    }
+
+    .envelope-bottom-flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 62%;
+      background: linear-gradient(180deg, #C13036 0%, #A32126 100%);
+      clip-path: polygon(0 100%, 50% 14%, 100% 100%);
+      border-radius: 0 0 12px 12px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-top-flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #C7353B 0%, #9E1F24 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-radius: 12px 12px 0 0;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.85s cubic-bezier(0.34, 1.15, 0.64, 1);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .envelope-stage.is-opening .envelope-top-flap {
+      transform: rotateX(165deg);
+      z-index: 1;
+    }
+
+    /* 與紅信封搭配的古銅香檳金囍字火漆章 */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #F5E3C3, #C6A678 72%, #A68352 100%);
+      border: 2px solid #FFF8EB;
+      color: #5C211E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+
+    .envelope-stage.is-opening .wax-seal {
+      transform: translate(-50%, -50%) scale(0.75);
+      opacity: 0;
+    }
+
+    .btn-open-envelope {
+      margin-top: 22px;
+      background: var(--vintage-red);
+      color: #FFFDF9;
+      border: 1.5px solid var(--antique-gold);
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 底部五頁籤固定導覽列：1.婚禮 2.交通 3.首頁 4.Q&A 5.婚紗 */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 500;
+      background: rgba(251, 247, 240, 0.97);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(198, 166, 120, 0.55);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 -4px 16px rgba(62, 51, 46, 0.06);
+    }
+
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      height: var(--nav-height);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 0 4px;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: #6B5B52;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-icon-svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-zh {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .nav-en {
+      font-size: 10px;
+      line-height: 1.05;
+      opacity: 0.85;
+    }
+
+    .nav-item.active:not(.nav-home) {
+      color: var(--vintage-red);
+    }
+
+    .nav-item.nav-home {
+      position: relative;
+      transform: translateY(-12px);
+      width: 58px;
+      height: 58px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: var(--vintage-red);
+      color: #FFFDF9;
+      border: 3px solid #FBF7F0;
+      box-shadow: 0 6px 16px rgba(184, 41, 47, 0.36);
+      gap: 1px;
+      padding: 0;
+    }
+
+    .nav-item.nav-home .nav-icon-svg {
+      width: 19px;
+      height: 19px;
+      stroke: #FFFDF9;
+    }
+
+    .nav-item.nav-home .nav-zh {
+      font-size: 11px;
+      color: #FFFDF9;
+    }
+
+    .nav-item.nav-home .nav-en {
+      font-size: 9px;
+      color: rgba(255, 253, 249, 0.9);
+    }
+
+    .nav-item.nav-home.active {
+      background: var(--vintage-red-dark);
+    }
+  </style>
+</head>
+<body>
+  <!-- 開場紅色復古信封＋慢速掀蓋抽卡動畫 -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="婚禮邀請信封">
+    <div id="envelopeStage" class="envelope-stage" title="點擊拆信">
+      <div class="envelope-back"></div>
+      <div class="envelope-letter">
+        <div style="font-size:11px; letter-spacing:0.12em; color:var(--vintage-red); font-weight:700;">
+          浚瑋&amp;佳珊 Wedding
+        </div>
+        <div style="margin:6px 0 4px; font-size:19px; font-weight:700; color:var(--ink-brown);">我們結婚啦！誠摯邀請您</div>
+        <p style="margin:0; font-size:13px; color:#5e4f47; line-height:1.55;">
+          2027年1月17日（星期日）12:00 入席<br />
+          新莊典華【亞瑟廳】
+        </p>
+      </div>
+      <div class="envelope-pocket"></div>
+      <div class="envelope-bottom-flap"></div>
+      <div class="envelope-top-flap"></div>
+      <div class="wax-seal" aria-hidden="true">囍</div>
+    </div>
+    <button id="openEnvelopeBtn" class="btn-open-envelope" type="button">拆開信封查看囍帖</button>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- 頂部最新資訊輪播欄 -->
+    <div class="prototype-toolbar">
+      <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:0;">
+        <span class="toolbar-badge" style="flex-shrink:0;">最新資訊</span>
+        <span id="newsTickerText" style="font-weight:500; color:var(--ink-brown);"></span>
+      </div>
+      <button id="replayEnvelopeBtn" class="btn-mini" type="button">重播開信動畫</button>
+    </div>
+
+    <main class="vintage-frame">
+      <!-- ==================== 1. 首頁 HOME ==================== -->
+      <section id="page-home" class="page-panel active" aria-label="首頁">
+        <header class="page-header">
+          <h1 class="page-title">大 囍 之 日</h1>
+          <div class="page-subtitle-en">吳浚瑋 ＆ 謝佳珊 · Wedding</div>
+        </header>
+
+        <!-- 日曆主視覺（支援放入自行合成之 customCompositeHeroUrl） -->
+        <div id="homeHeroContainer"></div>
+
+        <!-- 首頁精選婚紗輪播（3 張，支援左右滑動） -->
+        <div class="section-card center">
+          <div class="section-heading">
+            <span class="section-heading-zh">精選婚紗</span>
+            <span class="section-heading-en">FEATURED GALLERY</span>
+          </div>
+          <div id="homeCarouselWrap" class="home-carousel-wrap">
+            <button id="carouselPrevBtn" class="carousel-arrow prev" type="button" aria-label="上一張婚紗">‹</button>
+            <div id="homeCarouselTrack" class="home-carousel-track"></div>
+            <button id="carouselNextBtn" class="carousel-arrow next" type="button" aria-label="下一張婚紗">›</button>
+          </div>
+          <div id="homeCarouselDots" class="carousel-dots"></div>
+        </div>
+
+        <!-- 距離 浚瑋&佳珊 婚禮（僅天數）＋ 婚禮歌單 左右各半 -->
+        <div class="home-split-grid">
+          <div class="section-card center">
+            <div class="section-heading">
+              <span class="section-heading-zh">宴客倒數 </span>
+              <span class="section-heading-en">COUNTDOWN</span>
+            </div>
+            <div id="daysOnlyBox" class="days-only-box">
+              <div id="cdDays" class="days-only-num">--</div>
+              <div class="days-only-unit">DAYS（天）</div>
+            </div>
+            <div id="endedBanner" class="ended-banner" style="display:none;">
+              ♡ 婚禮已圓滿落幕，感謝所有親友的祝福！ ♡
+            </div>
+          </div>
+
+        <!-- LINE 分享與複製網址 -->
+        <div class="section-card center">
+          <div class="section-heading">
+            <span class="section-heading-zh">分享電子囍帖</span>
+            <span class="section-heading-en">SHARE</span>
+          </div>
+          <div class="share-actions" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; margin: auto 0;">
+            <button id="lineShareBtn" class="btn-line-share" type="button">透過 LINE 分享囍帖</button>
+            <button id="copyUrlBtn" class="btn-copy-link" type="button">複製囍帖網址</button>
+          </div>
+        </div>
+      </div>
+          <div class="section-card center">
+            <div class="section-heading">
+              <span class="section-heading-zh">婚禮歌單</span>
+              <span class="section-heading-en">WEDDING PLAYLIST</span>
+            </div>
+            <div id="spotifyContainer" class="spotify-box"></div>
+          </div>
+      </section>
+
+      <!-- ==================== 2. 婚禮資訊 WEDDING ==================== -->
+      <section id="page-wedding" class="page-panel" aria-label="婚禮資訊">
+        <header class="page-header">
+          <h1 class="page-title">婚 禮 資 訊</h1>
+          <div class="page-subtitle-en">Wedding · INFORMATION</div>
+        </header>
+
+        <div class="couple-banner">
+          
+
+          <div class="couple-sym-grid">
+            <!-- 左欄：新郎 ＋ 男方家長（垂直同軸絕對置中） -->
+            <div class="couple-side-card">
+              <div>
+                <span class="couple-role-pill">新郎</span>
+                <div class="couple-person-title">吳浚瑋</div>
+              </div>
+              <div class="couple-side-divider" aria-hidden="true"></div>
+              <div class="parent-box">
+                <div class="parent-box-label">男方家長</div>
+                <span class="todo-tag-parent">吳克道  林夢梅</span>
+                <p style="margin:6px 0;"></p>
+              </div>
+            </div>
+
+            <!-- 中央：愛心連接軸 -->
+            <div class="heart-connector-col" aria-label="相連愛心">
+              <div class="heart-connector-line"></div>
+              <div class="heart-badge">
+                <svg viewBox="0 0 28 24" width="15" height="14" fill="#B8292F" aria-hidden="true">
+                  <path d="M14 22.2C13.6 22.2 3 15.3 3 7.6 3 4.1 5.7 1.5 9.1 1.5c2 0 3.9 1 4.9 2.6 1-1.6 2.9-2.6 4.9-2.6 3.4 0 6.1 2.6 6.1 6.1 0 7.7-10.6 14.6-11 14.6z" />
+                </svg>
+              </div>
+              <div class="heart-connector-line"></div>
+            </div>
+
+            <!-- 右欄：新娘 ＋ 女方家長（垂直同軸絕對置中） -->
+            <div class="couple-side-card">
+              <div>
+                <span class="couple-role-pill">新娘</span>
+                <div class="couple-person-title">謝佳珊</div>
+              </div>
+              <div class="couple-side-divider" aria-hidden="true"></div>
+              <div class="parent-box">
+                <div class="parent-box-label">女方家長</div>
+                <span class="todo-tag-parent">謝奇穎  李秀娟</span>
+                <p style="margin:6px 0;"></p>
+              </div>
+            </div>
+          </div>
+          <div class="couple-banner-footer">誠摯敬邀・熱烈歡迎您</div> 
+        </div>
+
+        <div class="section-card">
+          <div class="section-heading">
+            <span class="section-heading-zh">宴客時間與場地</span>
+            <span class="section-heading-en">BANQUET TIME &amp; VENUE</span>
+          </div>
+          <div class="info-rows">
+            <div class="info-row-line">
+              <span class="info-row-label">國曆日期：</span>
+              <span>2027年1月17日(星期日)</span>
+            </div>
+            <div class="info-row-line">
+              <span class="info-row-label">農曆日期：</span>
+              <span>歲次丙午年12月10日</span>
+            </div>
+            <div class="info-row-line">
+              <span class="info-row-label">婚宴地點：</span>
+              <span>新莊典華 3樓【亞瑟廳】</span>
+            </div>
+            <div class="info-row-line">
+              <span class="info-row-label">入席時間：</span>
+              <span>12:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-heading">
+            <span class="section-heading-zh">婚宴流程</span>
+            <span class="section-heading-en">WEDDING TIMELINE</span>
+          </div>
+          <ul class="timeline-list">
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-time">10:30</span>
+              <div class="timeline-title">
+                <span class="timeline-main">文定儀式</span><span class="timeline-desc">歡迎各位親朋好友到場觀禮</span>
+              </div>
+            </li>            
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-time">12:00</span>
+              <div class="timeline-title">
+                <span class="timeline-main">賓客入席</span><span class="timeline-desc">提前到場的賓客，敬請享用場外迎賓茶點，還有新人精心準備的限量小禮</span>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-time">12:30</span>
+              <div class="timeline-title">
+                <span class="timeline-main">準時開席</span><span class="timeline-desc">主婚人與新人進場時刻，由於我們都很害羞，請大家不要吝嗇地給予小小的掌聲</span>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-time">13:20</span>
+              <div class="timeline-title">
+                <span class="timeline-main">舉杯同歡</span><span class="timeline-desc">互動時刻，敬請賓客踴躍參與我們的活動吧！</span>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-time">13:50</span>
+              <div class="timeline-title">
+                <span class="timeline-main">逐桌敬酒</span><span class="timeline-desc">主婚人與新人致上滿滿感謝，謝謝大家今日到場</span>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <span class="timeline-time">14:40</span>
+              <div class="timeline-title">
+                <span class="timeline-main">幸福送客</span><span class="timeline-desc">離開前，別忘了找我們拿喜糖、合影唷！</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== 3. 交通資訊 TRANSPORTATION ==================== -->
+      <section id="page-transport" class="page-panel" aria-label="交通資訊">
+        <header class="page-header">
+          <h1 class="page-title">交 通 資 訊</h1>
+          <div class="page-subtitle-en">TRANSPORTATION</div>
+        </header>
+
+        <!-- Google 地圖直接往上放 -->
+        <div class="section-card">
+          <div class="section-heading">
+            <span class="section-heading-zh">宴客場地</span>
+            <span class="section-heading-en">VENUE MAP</span>
+          </div>
+          <div class="map-frame-wrap">
+            <iframe
+              title="新莊典華 Google Maps"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=%E6%96%B0%E8%8E%8A%E5%85%B8%E8%8F%AF&output=embed">
+            </iframe>
+          </div>
+          <div class="share-actions" style="margin-top:12px;">
+            <a
+              class="btn-outline-vintage"
+              href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E8%8E%8A%E5%85%B8%E8%8F%AF"
+              target="_blank"
+              rel="noopener noreferrer">
+              開啟 Google Maps
+            </a>
+            <a
+              class="btn-outline-vintage"
+              href="https://www.google.com/maps/dir/?api=1&destination=%E6%96%B0%E8%8E%8A%E5%85%B8%E8%8F%AF"
+              target="_blank"
+              rel="noopener noreferrer">
+              開始導航
+            </a>
+          </div>
+        </div>
+
+        <!-- 交通方式 -->
+        <div class="section-card">
+          <div class="section-heading">
+            <span class="section-heading-zh">交通方式</span>
+            <span class="section-heading-en">HOW TO GET THERE</span>
+          </div>
+          <div class="transport-grid">
+            <div class="transport-subcard">
+              <h3>大眾運輸</h3>
+              <p style="margin:6px 0;">
+                <strong>捷運資訊：</strong><br />
+                🚊 機場捷運 新莊副都心站 2️⃣ 號出口
+              </p>
+              <div style="margin:8px 0 0;">
+                <strong>公車資訊：</strong>
+                <ul class="bus-list">
+                  <li>🚏 捷運新莊副都心站(中央路)：<br />&emsp;&nbsp;617、622、982、982區</li>
+                  <li>🚏 行政院新莊聯合辦公大樓：<br />&emsp;&nbsp;617、783、786、859、813區、F208、652</li>
+                  <li>🚏 中原路：橘17、813、813區、藍18、<br />&emsp;&nbsp;257、617、622、615、835</li>
+                  <li>🚏 捷運新莊副都心站：798、835</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="transport-subcard">
+              <h3>停車資訊</h3>
+              <p style="margin:6px 0;">
+                <strong>新莊典華備有機械式停車場</strong><br />
+                B2車位有限，若遇車位額滿時，可至鄰近停車場
+              </p>
+              <div style="margin:8px 0 0;">
+                <strong>附近的停車場：</strong>
+                <div class="parking-links">
+                  <a
+                    class="parking-link-item"
+                    href="https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E5%AE%B6%E9%9B%BB%E5%BD%B1%E5%8F%8A%E8%A6%96%E8%81%BD%E6%96%87%E5%8C%96%E4%B8%AD%E5%BF%83+%E5%81%9C%E8%BB%8A%E5%A0%B4"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    <span>國家影視中心（步行約 3 分鐘）</span>
+                    <span class="map-pill">地圖</span>
+                  </a>
+                  <a
+                    class="parking-link-item"
+                    href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E8%8E%8A+%E4%B8%AD%E8%B2%B4%E7%AB%99%E5%81%9C%E8%BB%8A%E5%A0%B4"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    <span>中貴站停車場（步行約 5 分鐘）</span>
+                    <span class="map-pill">地圖</span>
+                  </a>
+                  <a
+                    class="parking-link-item"
+                    href="https://www.google.com/maps/search/?api=1&query=%E5%AE%8F%E5%8C%AF%E5%BB%A3%E5%A0%B4+%E5%81%9C%E8%BB%8A%E5%A0%B4"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    <span>宏匯廣場（步行約 7 分鐘）</span>
+                    <span class="map-pill">地圖</span>
+                  </a>                  
+                    <div style="text-align: right; font-size: 12px;">點擊【地圖】前往Google Map</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 典華亞瑟廳照片放在本頁最下方 -->
+        <div class="section-card">
+          <div class="section-heading">
+            <span class="section-heading-zh">新莊典華 3F【亞瑟廳】</span>
+            <span class="section-heading-en">ARTHUR HALL</span>
+          </div>
+          <div class="venue-photo-box">
+            <img
+              src="https://img.denwell.com/denwell/wp-content/uploads/2026/06/3-20260604-003-0018.jpg"
+              alt="新莊典華亞瑟廳場地照片"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+<!-- ==================== 4. 互動問答 Q&A ==================== -->
+      <section id="page-qa" class="page-panel" aria-label="互動問答">
+        <header class="page-header">
+          <h1 class="page-title">互 動 問 答</h1>
+          <div class="page-subtitle-en">Q&amp;A INTERACTIVE</div>
+        </header>
+
+        <div id="qaProgressWrap" class="qa-progress-wrap">
+          <div class="qa-progress-top">
+            <span id="qaProgressText">第 1 題 / 共 10 題</span>
+            <span id="qaProgressPercent">10%</span>
+          </div>
+          <div class="qa-progress-bar">
+            <div id="qaProgressFill" class="qa-progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="qaInteractiveContainer"></div>
+      </section>
+
+      <!-- ==================== 5. 婚紗 GALLERY ==================== -->
+      <section id="page-gallery" class="page-panel" aria-label="婚紗照">
+        <header class="page-header">
+          <h1 class="page-title">婚紗照</h1>
+          <div class="page-subtitle-en">WEDDING GALLERY</div>
+        </header>
+
+        <div id="galleryGroupsRoot"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 照片燈箱 -->
+  <div id="lightboxOverlay" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="婚紗照放大檢視">
+    <div id="lightboxCard" class="lightbox-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span id="lbGroupTag" class="qa-step-badge" style="margin:0;">LOOK 01</span>
+        <button id="lbCloseBtn" class="btn-mini" type="button">✕ 關閉</button>
+      </div>
+      <div id="lbVisual" class="lightbox-visual"></div>
+      <div id="lbCounter" style="font-size:12px; color:#6c5b52;">1 / 4</div>
+      <div class="lightbox-controls">
+        <button id="lbPrevBtn" class="btn-qa-prev" type="button">← 上一張</button>
+        <button id="lbNextBtn" class="btn-qa-next" type="button">下一張 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部固定五頁籤導覽列：1.婚禮 2.交通 3.首頁 4.Q&A 5.婚紗 -->
+  <nav class="bottom-nav" aria-label="主要導覽列">
+    <div class="bottom-nav-inner">
+      <button class="nav-item" data-tab="wedding" type="button">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9.5" cy="13.5" r="4.5" />
+          <circle cx="14.5" cy="13.5" r="4.5" />
+          <path d="M12 6.5l1.2 1.2L12 9l-1.2-1.3L12 6.5z" />
+        </svg>
+        <span class="nav-zh">婚禮</span>
+        <span class="nav-en">Wedding</span>
+      </button>
+
+      <button class="nav-item" data-tab="transport" type="button">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s6-5.686 6-11a6 6 0 1 0-12 0c0 5.314 6 11 6 11z" />
+          <circle cx="12" cy="10" r="2.2" />
+        </svg>
+        <span class="nav-zh">交通</span>
+        <span class="nav-en">Transport</span>
+      </button>
+
+      <button class="nav-item nav-home active" data-tab="home" type="button" aria-current="page">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5.5 9.5V20h13V9.5" />
+        </svg>
+        <span class="nav-zh">首頁</span>
+        <span class="nav-en">Home</span>
+      </button>
+
+      <button class="nav-item" data-tab="qa" type="button">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 5h16v11H8l-4 4V5z" />
+          <circle cx="12" cy="10.5" r="0.8" fill="currentColor" stroke="none" />
+          <path d="M10.5 8.8a1.6 1.6 0 0 1 3 0.8c0 1.1-1.5 1.4-1.5 2.4" />
+        </svg>
+        <span class="nav-zh">互動</span>
+        <span class="nav-en">Q&amp;A</span>
+      </button>
+
+      <button class="nav-item" data-tab="gallery" type="button">
+        <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <circle cx="8.5" cy="9" r="1.5" />
+          <path d="M4.5 17l5-5 3.5 3.5 2.5-2.5 4 4" />
+        </svg>
+        <span class="nav-zh">婚紗</span>
+        <span class="nav-en">Gallery</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    /* ============================================================
+       集中設定檔（WEDDING_CONFIG）
+    ============================================================ */
+    const WEDDING_CONFIG = {
+      groomName: '吳浚瑋',
+      brideName: '謝佳珊',
+      weddingDateISO: '2027-01-17T12:00:00+08:00',
+      // 1. 首頁合成好的日曆主圖（例如 './hero.png'）
+      customCompositeHeroUrl: './date.jpg',
+      heroCoupleImageUrl: null,
+      // 2. 首頁三張精選婚紗輪播（填入照片檔名或網址）
+      homeCarouselPhotos: [
+        { url: './photo/M00476-0080.jpg', caption: '精選婚紗 01' },
+        { url: './photo/M00476-0133.jpg', caption: '精選婚紗 02' },
+        { url: './photo/M00476-0199.jpg', caption: '精選婚紗 03' }
+      ],
+      venueName: '新莊典華',
+      hallName: '亞瑟廳',
+      spotifyPlaylistUrl: 'https://open.spotify.com/playlist/5ogA2ffQ0nK05IDC3UfF5d?si=7a6888b2eadd4093',
+      gasApiUrl: 'https://script.google.com/macros/s/AKfycbyBV4Q3jQLAAi7xuBM2rv71h6vTnb2jv1H8Msm54XQMfB8laGLP5k4pULsl1545igkS/exec',
+      qaOptions: {
+        q1: ['看電影', '做蛋糕', '騎腳踏車', '散步', '打球', '喝酒'],
+        q2: ['2023', '2024', '2025', '2026', '2027'],
+        q3: ['新郎', '新娘'],
+        q4: ['01/01', '01/10', '01/15', '01/16', '01/17', '01/18'],
+        q5: ['新郎', '新娘', '男女平等'],
+        q6: ['新人進場', '婚禮影片', '互動活動', '美食饗宴', '其他'],
+        q7: null
+      },
+      // 3. 婚紗照分頁三套造型（每套 4 張）
+      galleryLooks: [
+        {
+          code: 'LOOK 01',
+          subtitle: '秀 禾 服｜共 4 張',
+          gridClass: 'look-1',
+          photos: [
+            { id: '01', url: './photo/M00476-0078.jpg', label: 'LOOK 01' },
+            { id: '02', url: './photo/M00476-0064.jpg', label: 'LOOK 01' },
+            { id: '03', url: './photo/M00476-0069.jpg', label: 'LOOK 01' },
+            { id: '04', url: './photo/M00476-0021.jpg', label: 'LOOK 01' }
+          ]
+        },
+        {
+          code: 'LOOK 02',
+          subtitle: ' 禮 服｜共 4 張',
+          gridClass: 'look-2',
+          photos: [
+            { id: '05', url: './photo/M00476-0106.jpg', label: 'LOOK 02' },
+            { id: '06', url: './photo/M00476-0139.jpg', label: 'LOOK 02' },
+            { id: '07', url: './photo/M00476-0148.jpg', label: 'LOOK 02' },
+            { id: '08', url: './photo/M00476-0153.jpg', label: 'LOOK 02' }
+          ]
+        },
+        {
+          code: 'LOOK 03',
+          subtitle: ' 白 紗｜共 4 張',
+          gridClass: 'look-3',
+          photos: [
+            { id: '09', url: './photo/M00476-0186.jpg', label: 'LOOK 03 - 01' },
+            { id: '10', url: './photo/M00476-0161.jpg', label: 'LOOK 03 - 02' },
+            { id: '11', url: './photo/M00476-0183.jpg', label: 'LOOK 03 - 03' },
+            { id: '12', url: './photo/M00476-0202.jpg', label: 'LOOK 03 - 04' }
+          ]
+        }
+      ]
+    };
+
+    /* 渲染首頁日曆主視覺 */
+    (function renderHomeHero() {
+      const container = document.getElementById('homeHeroContainer');
+      if (WEDDING_CONFIG.customCompositeHeroUrl) {
+        container.innerHTML = `
+          <div style="border:1.5px solid var(--antique-gold); border-radius:10px; overflow:hidden; background:#F6F0E6;">
+            <img src="${WEDDING_CONFIG.customCompositeHeroUrl}" alt="我們結婚啦 婚禮日曆主視覺" style="display:block; width:100%; height:auto;" />
+          </div>
+        `;
+        return;
+      }
+
+      const dt = new Date(WEDDING_CONFIG.weddingDateISO);
+      const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+      container.innerHTML = `
+        <div class="calendar-sheet" aria-label="2027年1月17日 傳統紙本日曆主視覺">
+          <div class="calendar-top-grid">
+            <div class="cal-left">
+              <div class="cal-roc-year">民國 116 年<br />歲次丙午年</div>
+              <div class="cal-lunar-pill">農曆</div>
+              <div class="cal-lunar-vertical">十二月初十</div>
+            </div>
+
+            <div class="cal-center">
+              <div class="cal-big-number-stage">
+                <div class="cal-big-digits" aria-hidden="true">17</div>
+                <div id="calCoupleFocal" class="cal-couple-focal"></div>
+              </div>
+              <div class="cal-weekday-bar">${weekdays[dt.getDay()]}</div>
+            </div>
+
+            <div class="cal-right">
+              <div class="cal-ad-year">2027</div>
+              <div class="cal-month-box">
+                <div class="cal-month-num">1月</div>
+                <div class="cal-month-en">JAN</div>
+              </div>
+              <div class="cal-almanac-wrap">
+                <div class="cal-yi-col">
+                  <span class="cal-yi-badge">宜</span>
+                  <span class="cal-yi-word">嫁娶</span>
+                </div>
+                <div class="cal-yi-note">適合男女婚嫁，今天開始，合法把對方打包帶走</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cal-bottom-frame">
+            <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+            <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+            <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+            <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+            <div class="cal-couple-row">
+              <span class="cal-person-name">${WEDDING_CONFIG.groomName}</span>
+              <span class="cal-double-happiness" aria-hidden="true">囍</span>
+              <span class="cal-person-name">${WEDDING_CONFIG.brideName}</span>
+            </div>
+            <div class="cal-invite-line">✿ 誠摯邀請您參加我們的婚宴 ✿</div>
+          </div>
+        </div>
+      `;
+
+      const holder = document.getElementById('calCoupleFocal');
+      if (WEDDING_CONFIG.heroCoupleImageUrl) {
+        holder.innerHTML = `<img src="${WEDDING_CONFIG.heroCoupleImageUrl}" alt="新郎新娘主視覺" />`;
+      } else {
+        holder.innerHTML = `
+          <div class="couple-emblem-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 120 110" width="84" height="78" fill="none">
+              <circle cx="60" cy="54" r="44" stroke="#C6A678" stroke-width="1.5" stroke-dasharray="3 3" />
+              <circle cx="46" cy="40" r="10" fill="#3E332E" />
+              <path d="M31 82c0-11 7-19 15-19s15 8 15 19" fill="#3E332E" />
+              <circle cx="74" cy="42" r="9.5" fill="#B8292F" />
+              <path d="M58 82c1-11 8-18 16-18s16 7 18 18" fill="#B8292F" />
+              <path d="M60 22c-2.5-3.2-7-2.6-8.4.8-1.2 3 1.4 6.2 8.4 10.6 7-4.4 9.6-7.6 8.4-10.6-1.4-3.4-5.9-4-8.4-.8z" fill="#B8292F" />
+            </svg>
+            <span style="font-size:10px; font-weight:700; color:#3E332E; letter-spacing:0.06em; margin-top:-4px;">Chun&amp;Shan</span>
+          </div>
+        `;
+      }
+    })();
+
+    /* 首頁三張婚紗輪播控制（支援按鈕與左右滑動） */
+    (function initHomeCarousel() {
+      const track = document.getElementById('homeCarouselTrack');
+      const dotsWrap = document.getElementById('homeCarouselDots');
+      const wrap = document.getElementById('homeCarouselWrap');
+      const slides = WEDDING_CONFIG.homeCarouselPhotos;
+      let currentSlide = 0;
+
+      track.innerHTML = slides.map((s, idx) => `
+        <div class="home-carousel-slide">
+          ${s.url
+            ? `<img src="${s.url}" alt="${escapeHtml(s.caption)}" loading="lazy" />`
+            : `<strong style="color:var(--vintage-red); font-size:15px;">精選婚紗 0${idx + 1}</strong><span style="font-size:12px; color:#6c5b52; margin-top:4px;">${escapeHtml(s.caption)}</span>`
+          }
+        </div>
+      `).join('');
+
+      dotsWrap.innerHTML = slides.map((_, idx) => `
+        <button class="carousel-dot ${idx === 0 ? 'active' : ''}" data-slide="${idx}" type="button" aria-label="切換至第 ${idx + 1} 張"></button>
+      `).join('');
+
+      function goToSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        dotsWrap.querySelectorAll('.carousel-dot').forEach((d, idx) => {
+          d.classList.toggle('active', idx === currentSlide);
+        });
+      }
+
+      document.getElementById('carouselPrevBtn').addEventListener('click', () => goToSlide(currentSlide - 1));
+      document.getElementById('carouselNextBtn').addEventListener('click', () => goToSlide(currentSlide + 1));
+      dotsWrap.querySelectorAll('.carousel-dot').forEach((dot) => {
+        dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide)));
+      });
+
+      let startX = 0;
+      wrap.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0].clientX;
+      }, { passive: true });
+
+      wrap.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 38) {
+          goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+        }
+      }, { passive: true });
+    })();
+
+    /* Toast 提示 */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    /* 1. 開場紅色復古信封＋慢速抽卡動畫（停留讓賓客看清楚信件文字） */
+    const ENVELOPE_KEY = 'vcw_envelope_opened_v6';
+    const envelopeOverlay = document.getElementById('envelopeOverlay');
+    const envelopeStage = document.getElementById('envelopeStage');
+    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+    const replayEnvelopeBtn = document.getElementById('replayEnvelopeBtn');
+    let isOpening = false;
+
+    function playOpenEnvelope() {
+      if (isOpening) return;
+      isOpening = true;
+      envelopeStage.classList.add('is-opening');
+      openEnvelopeBtn.textContent = '請稍候，正在展開囍帖...';
+      // 掀蓋 0.85s + 抽卡 1.05s + 停留閱讀 1.1s = 3.0s 後進入首頁
+      setTimeout(() => {
+        envelopeOverlay.classList.add('hidden');
+        envelopeStage.classList.remove('is-opening');
+        openEnvelopeBtn.textContent = '拆開信封查看囍帖';
+        isOpening = false;
+        try { sessionStorage.setItem(ENVELOPE_KEY, '1'); } catch (e) {}
+      }, 3000);
+    }
+
+    try {
+      if (sessionStorage.getItem(ENVELOPE_KEY) === '1') {
+        envelopeOverlay.classList.add('hidden');
+      }
+    } catch (e) {}
+
+    openEnvelopeBtn.addEventListener('click', playOpenEnvelope);
+    envelopeStage.addEventListener('click', playOpenEnvelope);
+    replayEnvelopeBtn.addEventListener('click', () => {
+      isOpening = false;
+      envelopeStage.classList.remove('is-opening');
+      openEnvelopeBtn.textContent = '拆開信封查看囍帖';
+      envelopeOverlay.classList.remove('hidden');
+    });
+
+    /* 2. 倒數計時器（僅顯示「天」數，Asia/Taipei） */
+    const targetTs = Date.parse(WEDDING_CONFIG.weddingDateISO);
+    function updateCountdown() {
+      const diff = targetTs - Date.now();
+      const box = document.getElementById('daysOnlyBox');
+      const ended = document.getElementById('endedBanner');
+      if (diff <= 0) {
+        box.style.display = 'none';
+        ended.style.display = 'block';
+        return;
+      }
+      const totalDays = Math.ceil(diff / 86400000);
+      document.getElementById('cdDays').textContent = String(totalDays);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+
+    /* 3. Spotify 播放清單 */
+    function renderSpotify() {
+      const container = document.getElementById('spotifyContainer');
+      const url = WEDDING_CONFIG.spotifyPlaylistUrl;
+      if (!url) {
+        container.innerHTML = `
+          <div><strong>Spotify 精選歌單</strong></div>
+          <p style="margin:6px 0; font-size:12px; color:#6c5b52;">提供 Spotify 歌單連結後，將顯示專屬播放器。</p>
+          <span class="todo-tag">歌單連結：TODO</span>
+        `;
+        return;
+      }
+      const match = url.match(/playlist\/([a-zA-Z0-9]+)/);
+      const embedUrl = match ? `https://open.spotify.com/embed/playlist/${match[1]}?utm_source=generator` : null;
+      container.innerHTML = `
+        ${embedUrl ? `<div class="spotify-embed-wrap"><iframe src="${embedUrl}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify 婚禮歌單"></iframe></div>` : ''}
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: 16px; width: 100%;">
+          <a class="btn-outline-vintage" href="${url}" target="_blank" rel="noopener noreferrer" style="margin: 0; flex-shrink: 0;">開啟 Spotify 歌單</a>
+          <span style="font-size: 14px; color: #6e5849; line-height: 1.5; text-align: left;">♪ 歡迎新增自己喜歡的歌曲 ♪</span>
+        </div>
+      `;
+    }
+    renderSpotify();
+
+    /* 4. LINE 分享與複製網址 */
+    document.getElementById('lineShareBtn').addEventListener('click', () => {
+      const currentUrl = window.location.href;
+      if (currentUrl.startsWith('file:')) {
+        showToast('目前為本機預覽檔案，正式部署網址後即可直接開啟 LINE 分享！');
+        return;
+      }
+      const shareText = encodeURIComponent(`Chun&Shan Wedding｜${WEDDING_CONFIG.groomName} ＆ ${WEDDING_CONFIG.brideName} 電子囍帖`);
+      const encodedUrl = encodeURIComponent(currentUrl);
+      const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodedUrl}&text=${shareText}`;
+      window.open(lineUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('copyUrlBtn').addEventListener('click', async () => {
+      const currentUrl = window.location.href;
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        showToast('已複製電子囍帖網址！');
+      } catch (err) {
+        const tempInput = document.createElement('input');
+        tempInput.value = currentUrl;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('已複製電子囍帖網址！');
+      }
+    });
+
+    /* 5. 底部五頁籤 SPA 切換 */
+    const navItems = document.querySelectorAll('.nav-item');
+    const panels = {
+      home: document.getElementById('page-home'),
+      wedding: document.getElementById('page-wedding'),
+      transport: document.getElementById('page-transport'),
+      qa: document.getElementById('page-qa'),
+      gallery: document.getElementById('page-gallery')
+    };
+
+    function switchTab(target) {
+      navItems.forEach((b) => {
+        const active = b.dataset.tab === target;
+        b.classList.toggle('active', active);
+        if (active) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
+      });
+      Object.entries(panels).forEach(([key, el]) => {
+        el.classList.toggle('active', key === target);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navItems.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    /* 6. Q&A 單題卡片互動 */
+    function createEmptyQaState() {
+      return {
+        guest_name: '',
+        guest_side: '',
+        q1: '',
+        q2: '',
+        q3: '',
+        q4: '',
+        q5: '',
+        q6: [],
+        q6_other: '',
+        q7: '',
+        q8: ''
+      };
+    }
+
+    let qaState = createEmptyQaState();
+    let currentStep = 0;
+
+    const qaContainer = document.getElementById('qaInteractiveContainer');
+    const qaProgressWrap = document.getElementById('qaProgressWrap');
+    const qaProgressText = document.getElementById('qaProgressText');
+    const qaProgressPercent = document.getElementById('qaProgressPercent');
+    const qaProgressFill = document.getElementById('qaProgressFill');
+
+    function renderQaStep() {
+      if (currentStep <= 9) {
+        qaProgressWrap.style.display = 'block';
+        const pct = Math.round(((currentStep + 1) / 10) * 100);
+        qaProgressText.textContent = currentStep === 9 ? '最後確認（第 10 / 10 步）' : `第 ${currentStep + 1} 步 / 共 10 步`;
+        qaProgressPercent.textContent = `${pct}%`;
+        qaProgressFill.style.width = `${pct}%`;
+      } else {
+        qaProgressWrap.style.display = 'none';
+      }
+
+      if (currentStep === 0) {
+        qaContainer.innerHTML = `
+          <div class="qa-card-stage">
+            <span class="qa-step-badge">基本資料（必填）</span>
+            <h2 class="qa-q-title">1. 請問您的姓名／稱呼？</h2>
+            <input id="inputGuestName" class="qa-input" type="text" maxlength="40" placeholder="請輸入您的姓名或稱呼" value="${escapeHtml(qaState.guest_name)}" />
+
+            <h2 class="qa-q-title" style="margin-top:16px;">2. 請問您是新郎/新娘的親友？</h2>
+            <div class="qa-options-list">
+              <button type="button" class="qa-option-btn ${qaState.guest_side === '新郎' ? 'selected' : ''}" data-side="新郎">
+                <span>新郎（${WEDDING_CONFIG.groomName}）</span><span>${qaState.guest_side === '新郎' ? '●' : '○'}</span>
+              </button>
+              <button type="button" class="qa-option-btn ${qaState.guest_side === '新娘' ? 'selected' : ''}" data-side="新娘">
+                <span>新娘（${WEDDING_CONFIG.brideName}）</span><span>${qaState.guest_side === '新娘' ? '●' : '○'}</span>
+              </button>
+            </div>
+            <div id="qaError" class="qa-error-msg"></div>
+            <div class="qa-nav-btns">
+              <button id="qaNextBtn" class="btn-qa-next" type="button">開始答題 →</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('inputGuestName').addEventListener('input', (e) => {
+          qaState.guest_name = e.target.value;
+        });
+        qaContainer.querySelectorAll('[data-side]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            qaState.guest_side = btn.dataset.side;
+            renderQaStep();
+          });
+        });
+        document.getElementById('qaNextBtn').addEventListener('click', () => {
+          if (!qaState.guest_name.trim()) return showQaError('請填寫您的姓名或稱呼！');
+          if (!qaState.guest_side) return showQaError('請選擇您是參加誰的親友！');
+          currentStep = 1;
+          renderQaStep();
+        });
+        return;
+      }
+
+      const questionsMeta = {
+        1: { title: 'Q1｜您猜猜我們第一次見面去幹嘛？', type: 'single', key: 'q1', options: WEDDING_CONFIG.qaOptions.q1 },
+        2: { title: 'Q2｜您猜猜我們哪一年開始交往哩？', type: 'single', key: 'q2', options: WEDDING_CONFIG.qaOptions.q2 },
+        3: { title: 'Q3｜您猜猜我們倆，誰～最愛唸？', type: 'single', key: 'q3', options: WEDDING_CONFIG.qaOptions.q3 },
+        4: { title: 'Q4｜您猜猜我們結婚紀念日是哪天？', type: 'single', key: 'q4', options: WEDDING_CONFIG.qaOptions.q4 },
+        5: { title: 'Q5｜呵呵，您猜猜未來誰說了算？', type: 'single', key: 'q5', options: WEDDING_CONFIG.qaOptions.q5 },
+        6: { title: 'Q6｜對婚禮最期待的環節？（可複選）', type: 'multi', key: 'q6', options: WEDDING_CONFIG.qaOptions.q6 },
+        7: { title: 'Q7｜讓您猜猜，我們要準備什麼小禮物與大家分享？', type: 'gift', key: 'q7', options: WEDDING_CONFIG.qaOptions.q7, note: '猜對算你厲害，新人會準備更大的送給你！！' },
+        8: { title: 'Q8｜許願池，您希望在婚禮上看到_____________', type: 'text', key: 'q8' }
+      };
+
+      if (currentStep >= 1 && currentStep <= 8) {
+        const q = questionsMeta[currentStep];
+        let bodyHtml = '';
+
+        if (q.type === 'single') {
+          if (!q.options) {
+            bodyHtml = `
+              <div class="qa-options-list" style="margin-top:10px;">
+                <button type="button" class="qa-option-btn ${qaState[q.key] === '看電影' ? 'selected' : ''}" data-opt="看電影">
+                  <span>看電影</span><span>${qaState[q.key] === '看電影' ? '●' : '○'}</span>
+                </button>
+              </div>
+            `;
+          } else {
+            bodyHtml = `<div class="qa-options-list">` + q.options.map((opt) => `
+              <button type="button" class="qa-option-btn ${qaState[q.key] === opt ? 'selected' : ''}" data-opt="${escapeHtml(opt)}">
+                <span>${escapeHtml(opt)}</span><span>${qaState[q.key] === opt ? '●' : '○'}</span>
+              </button>
+            `).join('') + `</div>`;
+          }
+        } else if (q.type === 'multi') {
+          const hasOther = qaState.q6.includes('其他');
+          bodyHtml = `<div class="qa-options-list">` + q.options.map((opt) => {
+            const checked = qaState.q6.includes(opt);
+            return `
+              <button type="button" class="qa-option-btn ${checked ? 'selected' : ''}" data-multi="${escapeHtml(opt)}">
+                <span>${escapeHtml(opt)}</span><span>${checked ? '☑' : '☐'}</span>
+              </button>
+            `;
+          }).join('') + `</div>` + (hasOther ? `
+            <div style="margin-top:10px;">
+              <input id="inputQ6Other" class="qa-input" type="text" maxlength="60" placeholder="請填寫其他期待的環節..." value="${escapeHtml(qaState.q6_other)}" />
+            </div>
+          ` : '');
+        } else if (q.type === 'gift') {
+          bodyHtml = `
+            <textarea id="inputQ7Text" class="qa-input" rows="1" maxlength="300" placeholder="提示：我們相信這類型的東西，家家戶戶都有～">${escapeHtml(qaState.q8)}</textarea>
+          `;
+        } else if (q.type === 'text') {
+          bodyHtml = `
+            <textarea id="inputQ8Text" class="qa-input" rows="4" maxlength="300" placeholder="許願，您希望在婚禮上看到的畫面，或給新人的祝福...">${escapeHtml(qaState.q8)}</textarea>
+          `;
+        }
+
+        qaContainer.innerHTML = `
+          <div class="qa-card-stage">
+            <span class="qa-step-badge">Q${currentStep} / 8</span>
+            <h2 class="qa-q-title">${q.title}</h2>
+            ${bodyHtml}
+            ${q.note ? `<div class="qa-bonus-note">${q.note}</div>` : ''}
+            <div id="qaError" class="qa-error-msg"></div>
+            <div class="qa-nav-btns">
+              <button id="qaPrevBtn" class="btn-qa-prev" type="button">← 上一題</button>
+              <button id="qaNextBtn" class="btn-qa-next" type="button">${currentStep === 8 ? '檢視答案確認 →' : '下一題 →'}</button>
+            </div>
+          </div>
+        `;
+
+        qaContainer.querySelectorAll('[data-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            qaState[q.key] = btn.dataset.opt;
+            renderQaStep();
+          });
+        });
+
+        qaContainer.querySelectorAll('[data-multi]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.multi;
+            if (qaState.q6.includes(val)) {
+              qaState.q6 = qaState.q6.filter((x) => x !== val);
+            } else {
+              qaState.q6.push(val);
+            }
+            renderQaStep();
+          });
+        });
+
+        const q7Input = document.getElementById('inputQ7Text');
+        if (q7Input) {
+          q7Input.addEventListener('input', (e) => { qaState.q7 = e.target.value; });
+        }
+
+        const otherInput = document.getElementById('inputQ6Other');
+        if (otherInput) {
+          otherInput.addEventListener('input', (e) => { qaState.q6_other = e.target.value; });
+        }
+
+        const q8Input = document.getElementById('inputQ8Text');
+        if (q8Input) {
+          q8Input.addEventListener('input', (e) => { qaState.q8 = e.target.value; });
+        }
+
+        document.getElementById('qaPrevBtn').addEventListener('click', () => {
+          currentStep -= 1;
+          renderQaStep();
+        });
+
+        document.getElementById('qaNextBtn').addEventListener('click', () => {
+          if (q.type === 'single' && !qaState[q.key]) {
+            return showQaError('請先選擇一個選項再繼續喔！');
+          }
+          if (q.type === 'multi') {
+            if (qaState.q6.length === 0) return showQaError('請至少勾選一項期待的環節！');
+            if (qaState.q6.includes('其他') && !qaState.q6_other.trim()) return showQaError('您勾選了「其他」，請簡短填寫內容！');
+          }
+          if (q.type === 'text' && !qaState.q8.trim()) {
+            return showQaError('請寫下您的許願或祝福再繼續！');
+          }
+          currentStep += 1;
+          renderQaStep();
+        });
+        return;
+      }
+
+      if (currentStep === 9) {
+        const q6Summary = qaState.q6.map((item) => item === '其他' ? `其他（${qaState.q6_other.trim()}）` : item).join('、');
+        qaContainer.innerHTML = `
+          <div class="qa-card-stage">
+            <span class="qa-step-badge">送出前答案確認</span>
+            <h2 class="qa-q-title">請確認您的填寫內容（可返回修改）</h2>
+            <ul class="review-list">
+              <li class="review-item"><div class="review-q">賓客姓名／參加親友</div>${escapeHtml(qaState.guest_name)}（${escapeHtml(qaState.guest_side)}親友）</li>
+              <li class="review-item"><div class="review-q">Q1 首次見面幹嘛去</div>${escapeHtml(qaState.q1)}</li>
+              <li class="review-item"><div class="review-q">Q2 開始交往年份</div>${escapeHtml(qaState.q2)}</li>
+              <li class="review-item"><div class="review-q">Q3 誰最愛唸</div>${escapeHtml(qaState.q3)}</li>
+              <li class="review-item"><div class="review-q">Q4 結婚紀念日</div>${escapeHtml(qaState.q4)}</li>
+              <li class="review-item"><div class="review-q">Q5 未來誰說了算</div>${escapeHtml(qaState.q5)}</li>
+              <li class="review-item"><div class="review-q">Q6 婚禮最期待的環節</div>${escapeHtml(q6Summary)}</li>
+              <li class="review-item"><div class="review-q">Q7 禮物猜測</div>${escapeHtml(qaState.q7)}</li>
+              <li class="review-item"><div class="review-q">Q8 婚禮許願</div>${escapeHtml(qaState.q8)}</li>
+            </ul>
+            <div class="qa-nav-btns">
+              <button id="qaPrevBtn" class="btn-qa-prev" type="button">← 返回修改</button>
+              <button id="qaSubmitBtn" class="btn-qa-next" type="button">確認送出答案 ♡</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('qaPrevBtn').addEventListener('click', () => {
+          currentStep = 8;
+          renderQaStep();
+        });
+        document.getElementById('qaSubmitBtn').addEventListener('click', async () => {
+          const submitBtn = document.getElementById('qaSubmitBtn');
+          const payload = { ...qaState };
+
+          if (!WEDDING_CONFIG.gasApiUrl) {
+            qaState = createEmptyQaState();
+            currentStep = 10;
+            renderQaStep();
+            showToast('目前尚未設定 GAS 網址，僅做本地測試');
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = '傳送中，請稍候...';
+
+          try {
+            await fetch(WEDDING_CONFIG.gasApiUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+              },
+              body: JSON.stringify(payload)
+            });
+
+            qaState = createEmptyQaState();
+            currentStep = 10;
+            renderQaStep();
+            showToast('感謝你的參與！答案已送出 ♡');
+          } catch (err) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '確認送出答案 ♡';
+            showQaError('網路連線異常，請稍後再試一次喔！');
+          }
+        });
+        return;
+      }
+
+      qaContainer.innerHTML = `
+        <div class="qa-card-stage" style="text-align:center; padding:26px 16px;">
+          <div style="font-size:28px; font-weight:700; color:var(--vintage-red); letter-spacing:0.08em;">
+            THANK YOU!
+          </div>
+          <p style="margin:10px 0; font-size:16px; font-weight:700;">
+            感謝您的參與 ♡<br />我們收到您的答案囉！
+          </p>
+          <div style="font-size:13px; letter-spacing:0.12em; color:#6c5b52; margin-bottom:18px; font-weight:600;">
+            SEE YOU AT OUR WEDDING
+          </div>
+          <div class="share-actions">
+            <button id="qaReturnHomeBtn" class="btn-qa-next" type="button">返回首頁</button>
+            <button id="qaRestartBtn" class="btn-qa-prev" type="button">下一位賓客填寫</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('qaReturnHomeBtn').addEventListener('click', () => {
+        currentStep = 0;
+        renderQaStep();
+        switchTab('home');
+      });
+      document.getElementById('qaRestartBtn').addEventListener('click', () => {
+        qaState = createEmptyQaState();
+        currentStep = 0;
+        renderQaStep();
+      });
+    }
+
+    function showQaError(msg) {
+      const err = document.getElementById('qaError');
+      if (err) {
+        err.textContent = msg;
+        err.style.display = 'block';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    renderQaStep();
+
+    /* 7. 婚紗照渲染與燈箱互動 */
+    const galleryRoot = document.getElementById('galleryGroupsRoot');
+    const lbOverlay = document.getElementById('lightboxOverlay');
+    const lbCard = document.getElementById('lightboxCard');
+    const lbGroupTag = document.getElementById('lbGroupTag');
+    const lbVisual = document.getElementById('lbVisual');
+    const lbCounter = document.getElementById('lbCounter');
+
+    let activeLookIdx = 0;
+    let activePhotoIdx = 0;
+
+    function renderGallery() {
+      galleryRoot.innerHTML = WEDDING_CONFIG.galleryLooks.map((look, lIdx) => `
+        <div class="look-block">
+          <div class="look-header">
+            <span class="look-code">${look.code}</span>
+            <span class="look-sub">${look.subtitle}</span>
+          </div>
+          <div class="magazine-grid ${look.gridClass}">
+            ${look.photos.map((p, pIdx) => `
+              <div class="photo-slot slot-${pIdx + 1}" data-look="${lIdx}" data-photo="${pIdx}" role="button" tabindex="0">
+                <div class="photo-slot-inner">
+                  ${p.url
+                    ? `<img src="${p.url}" alt="${p.label}" loading="lazy" style="width:100%; height:100%; object-fit:cover; border-radius:6px;" />`
+                    : `<strong>${p.label}</strong><span>TODO：待提供照片（點擊放大）</span>`
+                  }
+                </div>
+                <div class="photo-slot-caption">NO. ${p.id}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      galleryRoot.querySelectorAll('.photo-slot').forEach((slot) => {
+        slot.addEventListener('click', () => {
+          openLightbox(Number(slot.dataset.look), Number(slot.dataset.photo));
+        });
+      });
+    }
+
+    function openLightbox(lookIdx, photoIdx) {
+      activeLookIdx = lookIdx;
+      activePhotoIdx = photoIdx;
+      updateLightbox();
+      lbOverlay.classList.add('open');
+    }
+
+    function updateLightbox() {
+      const look = WEDDING_CONFIG.galleryLooks[activeLookIdx];
+      const photo = look.photos[activePhotoIdx];
+      lbGroupTag.textContent = `${look.code}（獨立組別內切換）`;
+      lbCounter.textContent = `${activePhotoIdx + 1} / ${look.photos.length}`;
+      lbVisual.innerHTML = photo.url
+        ? `<img src="${photo.url}" alt="${photo.label}" style="max-width:100%; max-height:100%; object-fit:contain; border-radius:8px;" />`
+        : `<strong style="font-size:18px; color:var(--vintage-red);">${photo.label}</strong><p style="margin:6px 0 0; font-size:13px; color:#6c5b52;">TODO：待您提供婚紗照後將顯示於此<br />（支援左右按鈕與手機左右滑動切換）</p>`;
+    }
+
+    document.getElementById('lbCloseBtn').addEventListener('click', () => lbOverlay.classList.remove('open'));
+    lbOverlay.addEventListener('click', (e) => {
+      if (e.target === lbOverlay) lbOverlay.classList.remove('open');
+    });
+
+    document.getElementById('lbPrevBtn').addEventListener('click', () => {
+      const len = WEDDING_CONFIG.galleryLooks[activeLookIdx].photos.length;
+      activePhotoIdx = (activePhotoIdx - 1 + len) % len;
+      updateLightbox();
+    });
+
+    document.getElementById('lbNextBtn').addEventListener('click', () => {
+      const len = WEDDING_CONFIG.galleryLooks[activeLookIdx].photos.length;
+      activePhotoIdx = (activePhotoIdx + 1) % len;
+      updateLightbox();
+    });
+
+    let touchStartX = 0;
+    lbCard.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    lbCard.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        const len = WEDDING_CONFIG.galleryLooks[activeLookIdx].photos.length;
+        activePhotoIdx = dx < 0 ? (activePhotoIdx + 1) % len : (activePhotoIdx - 1 + len) % len;
+        updateLightbox();
+      }
+    }, { passive: true });
+
+    renderGallery();
+
+    /* 頂部最新資訊自動輪播 */
+    (function initNewsTicker() {
+      const newsList = [
+        '浚瑋 & 佳珊 感謝大家給予的祝福，重大日子有您們陪伴真好。',
+        '歡迎參與我們的婚宴，期待與大家相見 ♡',
+        '各位親朋好友記得到「互動」頁面，可以更認識我們一點唷！',
+        '新莊典華停車位有限，建議提早抵達或搭乘大眾運輸工具。'
+      ];
+      const tickerEl = document.getElementById('newsTickerText');
+      if (!tickerEl || newsList.length === 0) return;
+
+      // 網頁一打開，立刻自動顯示第 1 則公告
+      tickerEl.textContent = newsList[0];
+
+      if (newsList.length <= 1) return;
+      let idx = 0;
+      setInterval(() => {
+        idx = (idx + 1) % newsList.length;
+        tickerEl.textContent = newsList[idx];
+      }, 4000);
+    })();
+
+  </script>
+</body>
+</html>
