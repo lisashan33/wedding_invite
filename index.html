@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Chun&amp;Shan Wedding｜電子囍帖</title>
+  <title>Chun&amp;Shan Wedding｜電子喜帖</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
@@ -147,6 +147,14 @@
       font-weight: 700;
     }
 
+    .page-subtitle-we {
+      font-size: 16px;
+      color: var(--vintage-red);
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
     .page-subtitle-en {
       font-size: 12px;
       color: var(--vintage-red);
@@ -178,7 +186,6 @@
       margin-bottom: 12px;
       text-align: left;
     }
-    
 
     .section-heading-zh {
       font-size: 20px;
@@ -215,7 +222,7 @@
       display: inline-block;
       background: var(--linen-beige);
       color: var(--ink-brown);
-      padding: 1.2px 12px;
+      padding: 14px 20px 10px;
       border-radius: 999px;
       font-size: 18px;
       font-weight: 700;
@@ -813,7 +820,7 @@
       font-size: 14px;
       text-align: center;
     }
-    
+
     .parent-box-label {
       font-weight: 700;
       color: var(--ink-brown);
@@ -929,7 +936,7 @@
 
     .timeline-desc {
       font-weight: 700;
-      color: #766B67; 
+      color: #766B67;
       font-size: 14px;
     }
 
@@ -1515,20 +1522,20 @@
 
     /* 底部五頁籤固定導覽列：1.婚禮 2.交通 3.首頁 4.Q&A 5.婚紗 */
     .bottom-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 500;
-    background: rgba(251, 247, 240, 0.97);
-    backdrop-filter: blur(8px);
-    border-top: 1px solid rgba(198, 166, 120, 0.55);
-    padding-left: 16px;
-    padding-right: 16px;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    box-sizing: border-box;
-    box-shadow: 0 -4px 16px rgba(62, 51, 46, 0.06);
-  }
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 500;
+      background: rgba(251, 247, 240, 0.97);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(198, 166, 120, 0.55);
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-sizing: border-box;
+      box-shadow: 0 -4px 16px rgba(62, 51, 46, 0.06);
+    }
 
     .bottom-nav-inner {
       max-width: 720px;
@@ -1627,7 +1634,6 @@
     .news-marquee-wrap:hover .news-marquee-track.is-scrolling {
       animation-play-state: paused;
     }
-
   </style>
 </head>
 <body>
@@ -1650,7 +1656,7 @@
       <div class="envelope-top-flap"></div>
       <div class="wax-seal" aria-hidden="true">囍</div>
     </div>
-    <button id="openEnvelopeBtn" class="btn-open-envelope" type="button">拆開信封查看囍帖</button>
+    <button id="openEnvelopeBtn" class="btn-open-envelope" type="button">拆開信封查看喜帖</button>
   </div>
 
   <!-- Toast 提示 -->
@@ -1673,7 +1679,7 @@
       <section id="page-home" class="page-panel active" aria-label="首頁">
         <header class="page-header">
           <h1 class="page-title">大 囍 之 日</h1>
-          <div class="page-subtitle-en">吳浚瑋 ＆ 謝佳珊 · Wedding</div>
+          <div class="page-subtitle-we">吳浚瑋 ＆ 謝佳珊 · Wedding Day</div>
         </header>
 
         <!-- 日曆主視覺（支援放入自行合成之 customCompositeHeroUrl） -->
@@ -1693,7 +1699,7 @@
           <div id="homeCarouselDots" class="carousel-dots"></div>
         </div>
 
-        <!-- 距離 浚瑋&佳珊 婚禮（僅天數）＋ 婚禮歌單 左右各半 -->
+        <!-- 距離 浚瑋&佳珊 婚禮（僅天數）＋ 分享電子喜帖 左右各半 -->
         <div class="home-split-grid">
           <div class="section-card center">
             <div class="section-heading">
@@ -1709,25 +1715,26 @@
             </div>
           </div>
 
-        <!-- LINE 分享與複製網址 -->
-        <div class="section-card center">
-          <div class="section-heading">
-            <span class="section-heading-zh">分享電子囍帖</span>
-            <span class="section-heading-en">SHARE</span>
-          </div>
-          <div class="share-actions" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; margin: auto 0;">
-            <button id="lineShareBtn" class="btn-line-share" type="button">透過 LINE 分享囍帖</button>
-            <button id="copyUrlBtn" class="btn-copy-link" type="button">複製囍帖網址</button>
-          </div>
-        </div>
-      </div>
+          <!-- LINE 分享與複製網址 -->
           <div class="section-card center">
             <div class="section-heading">
-              <span class="section-heading-zh">婚禮歌單</span>
-              <span class="section-heading-en">WEDDING PLAYLIST</span>
+              <span class="section-heading-zh">分享電子喜帖</span>
+              <span class="section-heading-en">SHARE</span>
             </div>
-            <div id="spotifyContainer" class="spotify-box"></div>
+            <div class="share-actions" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; margin: auto 0;">
+              <button id="lineShareBtn" class="btn-line-share" type="button">透過 LINE 分享喜帖</button>
+              <button id="copyUrlBtn" class="btn-copy-link" type="button">複製喜帖網址</button>
+            </div>
           </div>
+        </div>
+
+        <div class="section-card center">
+          <div class="section-heading">
+            <span class="section-heading-zh">婚禮歌單</span>
+            <span class="section-heading-en">WEDDING PLAYLIST</span>
+          </div>
+          <div id="spotifyContainer" class="spotify-box"></div>
+        </div>
       </section>
 
       <!-- ==================== 2. 婚禮資訊 WEDDING ==================== -->
@@ -1738,8 +1745,6 @@
         </header>
 
         <div class="couple-banner">
-          
-
           <div class="couple-sym-grid">
             <!-- 左欄：新郎 ＋ 男方家長（垂直同軸絕對置中） -->
             <div class="couple-side-card">
@@ -1750,7 +1755,7 @@
               <div class="couple-side-divider" aria-hidden="true"></div>
               <div class="parent-box">
                 <div class="parent-box-label">男方家長</div>
-                <span class="todo-tag-parent">吳克道  林夢梅</span>
+                <span class="todo-tag-parent">吳克道<br />林夢梅</span>
                 <p style="margin:6px 0;"></p>
               </div>
             </div>
@@ -1775,12 +1780,12 @@
               <div class="couple-side-divider" aria-hidden="true"></div>
               <div class="parent-box">
                 <div class="parent-box-label">女方家長</div>
-                <span class="todo-tag-parent">謝奇穎  李秀娟</span>
+                <span class="todo-tag-parent">謝奇穎<br />李秀娟</span>
                 <p style="margin:6px 0;"></p>
               </div>
             </div>
           </div>
-          <div class="couple-banner-footer">誠摯敬邀・熱烈歡迎您</div> 
+          <div class="couple-banner-footer">誠摯敬邀・熱烈歡迎您</div>
         </div>
 
         <div class="section-card">
@@ -1820,7 +1825,7 @@
               <div class="timeline-title">
                 <span class="timeline-main">文定儀式</span><span class="timeline-desc">歡迎各位親朋好友到場觀禮</span>
               </div>
-            </li>            
+            </li>
             <li class="timeline-item">
               <span class="timeline-dot"></span>
               <span class="timeline-time">12:00</span>
@@ -1955,8 +1960,8 @@
                     rel="noopener noreferrer">
                     <span>宏匯廣場（步行約 7 分鐘）</span>
                     <span class="map-pill">地圖</span>
-                  </a>                  
-                    <div style="text-align: right; font-size: 12px;">點擊【地圖】前往Google Map</div>
+                  </a>
+                  <div style="text-align: right; font-size: 12px;">點擊【地圖】前往Google Map</div>
                 </div>
               </div>
             </div>
@@ -1977,7 +1982,8 @@
           </div>
         </div>
       </section>
-<!-- ==================== 4. 互動問答 Q&A ==================== -->
+
+      <!-- ==================== 4. 互動問答 Q&A ==================== -->
       <section id="page-qa" class="page-panel" aria-label="互動問答">
         <header class="page-header">
           <h1 class="page-title">互 動 問 答</h1>
@@ -2086,10 +2092,8 @@
       groomName: '吳浚瑋',
       brideName: '謝佳珊',
       weddingDateISO: '2027-01-17T12:00:00+08:00',
-      // 1. 首頁合成好的日曆主圖（例如 './hero.png'）
       customCompositeHeroUrl: './date.jpg',
       heroCoupleImageUrl: null,
-      // 2. 首頁三張精選婚紗輪播（填入照片檔名或網址）
       homeCarouselPhotos: [
         { url: './photo/M00476-0080.jpg', caption: '精選婚紗 01' },
         { url: './photo/M00476-0133.jpg', caption: '精選婚紗 02' },
@@ -2104,11 +2108,10 @@
         q2: ['2023', '2024', '2025', '2026', '2027'],
         q3: ['新郎', '新娘'],
         q4: ['01/01', '01/10', '01/15', '01/16', '01/17', '01/18'],
-        q5: ['新郎', '新娘', '男女平等'],
+        q5: ['新郎', '新娘', '你說說_______'],
         q6: ['新人進場', '婚禮影片', '互動活動', '美食饗宴', '其他'],
         q7: null
       },
-      // 3. 婚紗照分頁三套造型（每套 4 張）
       galleryLooks: [
         {
           code: 'LOOK 01',
@@ -2134,7 +2137,7 @@
         },
         {
           code: 'LOOK 03',
-          subtitle: ' 白 紗｜共 4 張',
+          subtitle: ' 婚 紗｜共 4 張',
           gridClass: 'look-3',
           photos: [
             { id: '09', url: './photo/M00476-0186.jpg', label: 'LOOK 03 - 01' },
@@ -2288,7 +2291,7 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    /* 1. 開場紅色復古信封＋慢速抽卡動畫（停留讓賓客看清楚信件文字） */
+    /* 1. 開場紅色復古信封＋慢速抽卡動畫 */
     const ENVELOPE_KEY = 'vcw_envelope_opened_v6';
     const envelopeOverlay = document.getElementById('envelopeOverlay');
     const envelopeStage = document.getElementById('envelopeStage');
@@ -2300,12 +2303,11 @@
       if (isOpening) return;
       isOpening = true;
       envelopeStage.classList.add('is-opening');
-      openEnvelopeBtn.textContent = '請稍候，正在展開囍帖...';
-      // 掀蓋 0.85s + 抽卡 1.05s + 停留閱讀 1.1s = 3.0s 後進入首頁
+      openEnvelopeBtn.textContent = '請稍候，正在展開喜帖...';
       setTimeout(() => {
         envelopeOverlay.classList.add('hidden');
         envelopeStage.classList.remove('is-opening');
-        openEnvelopeBtn.textContent = '拆開信封查看囍帖';
+        openEnvelopeBtn.textContent = '拆開信封查看喜帖';
         isOpening = false;
         try { sessionStorage.setItem(ENVELOPE_KEY, '1'); } catch (e) {}
       }, 3000);
@@ -2322,11 +2324,11 @@
     replayEnvelopeBtn.addEventListener('click', () => {
       isOpening = false;
       envelopeStage.classList.remove('is-opening');
-      openEnvelopeBtn.textContent = '拆開信封查看囍帖';
+      openEnvelopeBtn.textContent = '拆開信封查看喜帖';
       envelopeOverlay.classList.remove('hidden');
     });
 
-    /* 2. 倒數計時器（僅顯示「天」數，Asia/Taipei） */
+    /* 2. 倒數計時器（僅顯示「天」數） */
     const targetTs = Date.parse(WEDDING_CONFIG.weddingDateISO);
     function updateCountdown() {
       const diff = targetTs - Date.now();
@@ -2374,7 +2376,7 @@
         showToast('目前為本機預覽檔案，正式部署網址後即可直接開啟 LINE 分享！');
         return;
       }
-      const shareText = encodeURIComponent(`Chun&Shan Wedding｜${WEDDING_CONFIG.groomName} ＆ ${WEDDING_CONFIG.brideName} 電子囍帖`);
+      const shareText = encodeURIComponent(`Chun&Shan Wedding｜${WEDDING_CONFIG.groomName} ＆ ${WEDDING_CONFIG.brideName} 電子喜帖`);
       const encodedUrl = encodeURIComponent(currentUrl);
       const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodedUrl}&text=${shareText}`;
       window.open(lineUrl, '_blank', 'noopener,noreferrer');
@@ -2384,7 +2386,7 @@
       const currentUrl = window.location.href;
       try {
         await navigator.clipboard.writeText(currentUrl);
-        showToast('已複製電子囍帖網址！');
+        showToast('已複製電子喜帖網址！');
       } catch (err) {
         const tempInput = document.createElement('input');
         tempInput.value = currentUrl;
@@ -2392,7 +2394,7 @@
         tempInput.select();
         document.execCommand('copy');
         document.body.removeChild(tempInput);
-        showToast('已複製電子囍帖網址！');
+        showToast('已複製電子喜帖網址！');
       }
     });
 
@@ -2431,6 +2433,7 @@
         q3: '',
         q4: '',
         q5: '',
+        q5_other: '',
         q6: [],
         q6_other: '',
         q7: '',
@@ -2503,7 +2506,7 @@
         2: { title: 'Q2｜您猜猜我們哪一年開始交往哩？', type: 'single', key: 'q2', options: WEDDING_CONFIG.qaOptions.q2 },
         3: { title: 'Q3｜您猜猜我們倆，誰～最愛唸？', type: 'single', key: 'q3', options: WEDDING_CONFIG.qaOptions.q3 },
         4: { title: 'Q4｜您猜猜我們結婚紀念日是哪天？', type: 'single', key: 'q4', options: WEDDING_CONFIG.qaOptions.q4 },
-        5: { title: 'Q5｜呵呵，您猜猜未來誰說了算？', type: 'single', key: 'q5', options: WEDDING_CONFIG.qaOptions.q5 },
+        5: { title: 'Q5｜呵呵，您猜猜未來誰說了算？', type: 'single_o', key: 'q5', options: WEDDING_CONFIG.qaOptions.q5 },
         6: { title: 'Q6｜對婚禮最期待的環節？（可複選）', type: 'multi', key: 'q6', options: WEDDING_CONFIG.qaOptions.q6 },
         7: { title: 'Q7｜讓您猜猜，我們要準備什麼小禮物與大家分享？', type: 'gift', key: 'q7', options: WEDDING_CONFIG.qaOptions.q7, note: '猜對算你厲害，新人會準備更大的送給你！！' },
         8: { title: 'Q8｜許願池，您希望在婚禮上看到_____________', type: 'text', key: 'q8' }
@@ -2543,9 +2546,23 @@
               <input id="inputQ6Other" class="qa-input" type="text" maxlength="60" placeholder="請填寫其他期待的環節..." value="${escapeHtml(qaState.q6_other)}" />
             </div>
           ` : '');
+        } else if (q.type === 'single_o') {
+          const isOtherSelected = qaState.q5 === '你說說_______';
+          bodyHtml = `<div class="qa-options-list">` + q.options.map((opt) => {
+            const selected = qaState.q5 === opt;
+            return `
+              <button type="button" class="qa-option-btn ${selected ? 'selected' : ''}" data-single-o="${escapeHtml(opt)}">
+                <span>${escapeHtml(opt)}</span><span>${selected ? '●' : '○'}</span>
+              </button>
+            `;
+          }).join('') + `</div>` + (isOtherSelected ? `
+            <div style="margin-top:10px;">
+              <input id="inputQ5Other" class="qa-input" type="text" maxlength="60" placeholder="請填寫你覺得誰說了算..." value="${escapeHtml(qaState.q5_other || '')}" />
+            </div>
+          ` : '');
         } else if (q.type === 'gift') {
           bodyHtml = `
-            <textarea id="inputQ7Text" class="qa-input" rows="2" maxlength="300" placeholder="提示：我們相信這類型的東西，家家戶戶都有～">${escapeHtml(qaState.q8)}</textarea>
+            <textarea id="inputQ7Text" class="qa-input" rows="2" maxlength="300" placeholder="提示：我們相信這類型的東西，家家戶戶都有～">${escapeHtml(qaState.q7)}</textarea>
           `;
         } else if (q.type === 'text') {
           bodyHtml = `
@@ -2586,6 +2603,26 @@
           });
         });
 
+        qaContainer.querySelectorAll('[data-single-o]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const picked = btn.getAttribute('data-single-o');
+            qaState.q5 = picked;
+
+            if (picked !== '你說說_______') {
+              qaState.q5_other = '';
+            }
+
+            renderQaStep();
+          });
+        });
+
+        const o_Input = document.getElementById('inputQ5Other');
+        if (o_Input) {
+          o_Input.addEventListener('input', (e) => {
+            qaState.q5_other = e.target.value;
+          });
+        }
+
         const q7Input = document.getElementById('inputQ7Text');
         if (q7Input) {
           q7Input.addEventListener('input', (e) => { qaState.q7 = e.target.value; });
@@ -2610,6 +2647,12 @@
           if (q.type === 'single' && !qaState[q.key]) {
             return showQaError('請先選擇一個選項再繼續喔！');
           }
+          if (q.type === 'single_o') {
+            if (!qaState.q5) return showQaError('請先選擇一個選項再繼續喔！');
+            if (qaState.q5 === '你說說_______' && !(qaState.q5_other || '').trim()) {
+              return showQaError('您選擇了「你說說_______」，請填寫您的想法！');
+            }
+          }
           if (q.type === 'multi') {
             if (qaState.q6.length === 0) return showQaError('請至少勾選一項期待的環節！');
             if (qaState.q6.includes('其他') && !qaState.q6_other.trim()) return showQaError('您勾選了「其他」，請簡短填寫內容！');
@@ -2624,7 +2667,11 @@
       }
 
       if (currentStep === 9) {
+        const q5Summary = qaState.q5 === '你說說_______'
+          ? `你說說（${(qaState.q5_other || '').trim()}）`
+          : qaState.q5;
         const q6Summary = qaState.q6.map((item) => item === '其他' ? `其他（${qaState.q6_other.trim()}）` : item).join('、');
+
         qaContainer.innerHTML = `
           <div class="qa-card-stage">
             <span class="qa-step-badge">送出前答案確認</span>
@@ -2635,24 +2682,30 @@
               <li class="review-item"><div class="review-q">Q2 開始交往年份</div>${escapeHtml(qaState.q2)}</li>
               <li class="review-item"><div class="review-q">Q3 誰最愛唸</div>${escapeHtml(qaState.q3)}</li>
               <li class="review-item"><div class="review-q">Q4 結婚紀念日</div>${escapeHtml(qaState.q4)}</li>
-              <li class="review-item"><div class="review-q">Q5 未來誰說了算</div>${escapeHtml(qaState.q5)}</li>
+              <li class="review-item"><div class="review-q">Q5 未來誰說了算</div>${escapeHtml(q5Summary)}</li>
               <li class="review-item"><div class="review-q">Q6 婚禮最期待的環節</div>${escapeHtml(q6Summary)}</li>
               <li class="review-item"><div class="review-q">Q7 禮物猜測</div>${escapeHtml(qaState.q7)}</li>
               <li class="review-item"><div class="review-q">Q8 婚禮許願</div>${escapeHtml(qaState.q8)}</li>
             </ul>
+            <div id="qaError" class="qa-error-msg"></div>
             <div class="qa-nav-btns">
               <button id="qaPrevBtn" class="btn-qa-prev" type="button">← 返回修改</button>
               <button id="qaSubmitBtn" class="btn-qa-next" type="button">確認送出答案 ♡</button>
             </div>
           </div>
         `;
+
         document.getElementById('qaPrevBtn').addEventListener('click', () => {
           currentStep = 8;
           renderQaStep();
         });
+
         document.getElementById('qaSubmitBtn').addEventListener('click', async () => {
           const submitBtn = document.getElementById('qaSubmitBtn');
-          const payload = { ...qaState };
+          const payload = {
+            ...qaState,
+            q5: q5Summary
+          };
 
           if (!WEDDING_CONFIG.gasApiUrl) {
             qaState = createEmptyQaState();
@@ -2694,7 +2747,7 @@
             THANK YOU!
           </div>
           <p style="margin:10px 0; font-size:16px; font-weight:700;">
-            感謝您的參與 ♡<br />我們收到您的答案囉！
+            感謝參與 ♡ 收到您的答案摟！<br />正確答案，日後新人會再揭曉，敬請期待～
           </p>
           <div style="font-size:13px; letter-spacing:0.12em; color:#6c5b52; margin-bottom:18px; font-weight:600;">
             SEE YOU AT OUR WEDDING
@@ -2786,7 +2839,7 @@
     function updateLightbox() {
       const look = WEDDING_CONFIG.galleryLooks[activeLookIdx];
       const photo = look.photos[activePhotoIdx];
-      lbGroupTag.textContent = `${look.code}（獨立組別內切換）`;
+      lbGroupTag.textContent = `${look.code}`;
       lbCounter.textContent = `${activePhotoIdx + 1} / ${look.photos.length}`;
       lbVisual.innerHTML = photo.url
         ? `<img src="${photo.url}" alt="${photo.label}" style="max-width:100%; max-height:100%; object-fit:contain; border-radius:8px;" />`
@@ -2826,26 +2879,24 @@
 
     renderGallery();
 
-    /* 頂部最新資訊自動輪播 */
     /* 頂部最新資訊由右至左連續跑馬燈 */
     (function initNewsTicker() {
       const newsList = [
-        '浚瑋 & 佳珊 感謝大家給予的祝福，重大日子有您們陪伴真好。',
-        '歡迎參與我們的婚宴，期待與大家相見 ♡',
-        '各位親朋好友記得到「互動」頁面，可以更認識我們一點唷！',
-        '新莊典華停車位有限，建議提早抵達或搭乘大眾運輸工具。'
+        '❶ 歡迎參與我們的婚宴，期待與大家相見 ♡',
+        '❷ 浚瑋 & 佳珊 感謝大家給予的祝福，重大日子有您們陪伴真好。',
+        '❸ 各位親朋好友記得到「互動」頁面回答問題，有機會獲得意外驚喜！',
+        '❹ 新莊典華停車位有限，建議提早抵達或搭乘大眾運輸工具。',
+        '❺ 咱們的電子喜帖網站不定期更新婚禮相關資訊。'
       ];
       const trackEl = document.getElementById('newsTickerTrack');
       if (!trackEl || newsList.length === 0) return;
 
-      // 複製一份接在後面，搭配 translateX(-50%) 做出連續不中斷的捲動
       const repeatedList = [...newsList, ...newsList];
       trackEl.innerHTML = repeatedList
         .map((msg) => `<span>${msg}</span>`)
         .join('');
       trackEl.classList.add('is-scrolling');
     })();
-
   </script>
 </body>
 </html>
